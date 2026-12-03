@@ -18,19 +18,17 @@
 //      g. Encontrar un dispositivo en particular por su ID.
 //      h. Obtener el nombre de todos los dispositivos.
 
-class SmartTV {
+abstract class SmartDevice {
     id: string;
     name: string;
     isOn: boolean;
     volume: number;
-    currentChannel: number;
 
-    constructor(id: string, name: string) {
+    constructor(id: string, name: string, volume: number) {
         this.id = id;
         this.name = name;
         this.isOn = false;
-        this.volume = 10;
-        this.currentChannel = 1;
+        this.volume = volume;
     }
 
     turnOn(): void {
@@ -42,6 +40,18 @@ class SmartTV {
     setVolume(level: number): void {
         this.volume = level;
     }
+
+    abstract getStatus(): string;
+}
+
+class SmartTV extends SmartDevice {
+    currentChannel: number;
+
+    constructor(id: string, name: string) {
+        super(id, name, 10);
+        this.currentChannel = 1;
+    }
+
     changeChannel(channel: number): void {
         this.currentChannel = channel;
     }
@@ -51,30 +61,14 @@ class SmartTV {
     }
 }
 
-class SmartSpeaker {
-    id: string;
-    name: string;
-    isOn: boolean;
-    volume: number;
+class SmartSpeaker extends SmartDevice {
     currentSong: string;
 
     constructor(id: string, name: string) {
-        this.id = id;
-        this.name = name;
-        this.isOn = false;
-        this.volume = 5;
+        super(id, name, 5);
         this.currentSong = "None";
     }
 
-    turnOn(): void {
-        this.isOn = true;
-    }
-    turnOff(): void {
-        this.isOn = false;
-    }
-    setVolume(level: number): void {
-        this.volume = level;
-    }
     playSong(song: string): void {
         this.currentSong = song;
     }
