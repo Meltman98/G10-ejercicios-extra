@@ -18,6 +18,32 @@
 //      g. Encontrar un dispositivo en particular por su ID.
 //      h. Obtener el nombre de todos los dispositivos.
 
+abstract class SmartDevice {
+    id: string;
+    name: string;
+    isOn: boolean;
+    volume: number;
+
+    constructor(id: string, name: string, volume: number) {
+        this.id = id;
+        this.name = name;
+        this.isOn = false;
+        this.volume = volume;
+    }
+
+    turnOn(): void {
+        this.isOn = true;
+    }
+    turnOff(): void {
+        this.isOn = false;
+    }
+    setVolume(level: number): void {
+        this.volume = level;
+    }
+
+    abstract getStatus(): string;
+}
+
 class SmartTV {
     id: string;
     name: string;
