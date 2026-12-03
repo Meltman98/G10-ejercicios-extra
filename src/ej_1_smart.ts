@@ -61,7 +61,7 @@ abstract class SmartDevice {
 }
 
 class SmartTV extends SmartDevice {
-    currentChannel: number;
+    private currentChannel: number;
 
     constructor(id: string, name: string) {
         super(id, name, 10);
@@ -70,6 +70,9 @@ class SmartTV extends SmartDevice {
 
     changeChannel(channel: number): void {
         this.currentChannel = channel;
+    }
+    getCurrentChannel(): number {
+        return this.currentChannel;
     }
 
     getStatus(): string {
