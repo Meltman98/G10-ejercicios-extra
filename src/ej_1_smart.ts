@@ -81,7 +81,7 @@ class SmartTV extends SmartDevice {
 }
 
 class SmartSpeaker extends SmartDevice {
-    currentSong: string;
+    private currentSong: string;
 
     constructor(id: string, name: string) {
         super(id, name, 5);
@@ -90,6 +90,9 @@ class SmartSpeaker extends SmartDevice {
 
     playSong(song: string): void {
         this.currentSong = song;
+    }
+    getCurrentSong(): string {
+        return this.currentSong;
     }
 
     getStatus(): string {
