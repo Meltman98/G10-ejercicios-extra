@@ -19,10 +19,10 @@
 //      h. Obtener el nombre de todos los dispositivos.
 
 abstract class SmartDevice {
-    id: string;
-    name: string;
-    isOn: boolean;
-    volume: number;
+    private id: string;
+    private name: string;
+    private isOn: boolean;
+    private volume: number;
 
     constructor(id: string, name: string, volume: number) {
         this.id = id;
@@ -41,6 +41,22 @@ abstract class SmartDevice {
         this.volume = level;
     }
 
+    getId(): string {
+        return this.id;
+    }
+    getName(): string {
+        return this.name;
+    }
+    setName(name: string): void {
+        this.name = name;
+    }
+    getIsOn(): boolean {
+        return this.isOn;
+    }
+    getVolume(): number {
+        return this.volume;
+    }
+
     abstract getStatus(): string;
 }
 
@@ -57,7 +73,7 @@ class SmartTV extends SmartDevice {
     }
 
     getStatus(): string {
-        return `La TV ${this.name} está ${this.isOn ? "prendida" : "apagada"} en el canal ${this.currentChannel}.`;
+        return `La TV ${this.getName()} está ${this.getIsOn() ? "prendida" : "apagada"} en el canal ${this.currentChannel}.`;
     }
 }
 
@@ -74,6 +90,6 @@ class SmartSpeaker extends SmartDevice {
     }
 
     getStatus(): string {
-        return `El parlante ${this.name} está ${this.isOn ? "prendida" : "apagada"} con la canción ${this.currentSong}.`;
+        return `El parlante ${this.getName()} está ${this.getIsOn() ? "prendida" : "apagada"} con la canción ${this.currentSong}.`;
     }
 }
