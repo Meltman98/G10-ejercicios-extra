@@ -57,6 +57,10 @@ abstract class SmartDevice {
         return this.volume;
     }
 
+    protected clampValue(value: number): number {
+        return Math.min(100, Math.max(0, value));
+    }
+
     abstract getStatus(): string;
 }
 
