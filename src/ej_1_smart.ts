@@ -61,30 +61,14 @@ class SmartTV extends SmartDevice {
     }
 }
 
-class SmartSpeaker {
-    id: string;
-    name: string;
-    isOn: boolean;
-    volume: number;
+class SmartSpeaker extends SmartDevice {
     currentSong: string;
 
     constructor(id: string, name: string) {
-        this.id = id;
-        this.name = name;
-        this.isOn = false;
-        this.volume = 5;
+        super(id, name, 5);
         this.currentSong = "None";
     }
 
-    turnOn(): void {
-        this.isOn = true;
-    }
-    turnOff(): void {
-        this.isOn = false;
-    }
-    setVolume(level: number): void {
-        this.volume = level;
-    }
     playSong(song: string): void {
         this.currentSong = song;
     }
