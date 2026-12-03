@@ -44,30 +44,14 @@ abstract class SmartDevice {
     abstract getStatus(): string;
 }
 
-class SmartTV {
-    id: string;
-    name: string;
-    isOn: boolean;
-    volume: number;
+class SmartTV extends SmartDevice {
     currentChannel: number;
 
     constructor(id: string, name: string) {
-        this.id = id;
-        this.name = name;
-        this.isOn = false;
-        this.volume = 10;
+        super(id, name, 10);
         this.currentChannel = 1;
     }
 
-    turnOn(): void {
-        this.isOn = true;
-    }
-    turnOff(): void {
-        this.isOn = false;
-    }
-    setVolume(level: number): void {
-        this.volume = level;
-    }
     changeChannel(channel: number): void {
         this.currentChannel = channel;
     }
