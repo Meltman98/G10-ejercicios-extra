@@ -38,7 +38,7 @@ abstract class SmartDevice {
         this.isOn = false;
     }
     setVolume(level: number): void {
-        this.volume = level;
+        this.volume = this.clampValue(level);
     }
 
     getId(): string {
