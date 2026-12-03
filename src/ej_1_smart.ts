@@ -19,10 +19,10 @@
 //      h. Obtener el nombre de todos los dispositivos.
 
 abstract class SmartDevice {
-    id: string;
-    name: string;
-    isOn: boolean;
-    volume: number;
+    private id: string;
+    private name: string;
+    private isOn: boolean;
+    private volume: number;
 
     constructor(id: string, name: string, volume: number) {
         this.id = id;
@@ -38,14 +38,34 @@ abstract class SmartDevice {
         this.isOn = false;
     }
     setVolume(level: number): void {
-        this.volume = level;
+        this.volume = this.clampValue(level);
+    }
+
+    getId(): string {
+        return this.id;
+    }
+    getName(): string {
+        return this.name;
+    }
+    setName(name: string): void {
+        this.name = name;
+    }
+    getIsOn(): boolean {
+        return this.isOn;
+    }
+    getVolume(): number {
+        return this.volume;
+    }
+
+    protected clampValue(value: number): number {
+        return Math.min(100, Math.max(0, value));
     }
 
     abstract getStatus(): string;
 }
 
 class SmartTV extends SmartDevice {
-    currentChannel: number;
+    private currentChannel: number;
 
     constructor(id: string, name: string) {
         super(id, name, 10);
@@ -55,14 +75,17 @@ class SmartTV extends SmartDevice {
     changeChannel(channel: number): void {
         this.currentChannel = channel;
     }
+    getCurrentChannel(): number {
+        return this.currentChannel;
+    }
 
     getStatus(): string {
-        return `La TV ${this.name} está ${this.isOn ? "prendida" : "apagada"} en el canal ${this.currentChannel}.`;
+        return `La TV ${this.getName()} está ${this.getIsOn() ? "prendida" : "apagada"} en el canal ${this.currentChannel}.`;
     }
 }
 
 class SmartSpeaker extends SmartDevice {
-    currentSong: string;
+    private currentSong: string;
 
     constructor(id: string, name: string) {
         super(id, name, 5);
@@ -72,8 +95,11 @@ class SmartSpeaker extends SmartDevice {
     playSong(song: string): void {
         this.currentSong = song;
     }
+    getCurrentSong(): string {
+        return this.currentSong;
+    }
 
     getStatus(): string {
-        return `El parlante ${this.name} está ${this.isOn ? "prendida" : "apagada"} con la canción ${this.currentSong}.`;
+        return `El parlante ${this.getName()} está ${this.getIsOn() ? "prendida" : "apagada"} con la canción ${this.currentSong}.`;
     }
 }
